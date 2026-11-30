@@ -13,6 +13,7 @@ const {renderInline, plainInline} = require('./article-inline.cjs');
 const {articleDocument, searchIndex} = require('./article-search-model.cjs');
 const commentsConfig = require('./article-comments-config.cjs');
 const community = require('./whatsapp-community.cjs');
+const professionalProfile = require('./professional-profile.cjs');
 const root = path.resolve(__dirname, '..');
 const docs = path.join(root, 'docs');
 const preview = process.argv.includes('--preview');
@@ -261,14 +262,15 @@ for (const article of selected) {
  const body = searchDocument.sections.map(section => '<section><h2' + anchor(section.heading) + '>' + escape(section.rawHeading) + '</h2>' + section.blocks.map(renderBlock).join('') + '</section>').join('\n');
  const opening = (article.openingParagraphs || []).map((paragraph, index) => '<p' + anchor(searchDocument.opening[index]) + '>' + inline(paragraph) + '</p>').join('');
  const words = [article.intro, ...(article.openingParagraphs || []), ...article.sections.flatMap(section => [section.heading, ...sectionBlocks(section).map(blockText)])].map(plainInline).join(' ').split(/\s+/).length;
- const date = article.status === 'approved' ? '<span>יוני סויסה · <time datetime="' + article.publishedOn + '">' + article.publishedOn.split('-').reverse().join('.') + '</time></span>' : '<span>' + (article.author ? escape(article.author) + ' · ' : '') + 'טיוטה לבדיקה</span>';
+ const authorLabel = article.author === professionalProfile.name ? professionalProfile.identity : article.author;
+ const date = article.status === 'approved' ? '<span>' + escape(authorLabel) + ' · <time datetime="' + article.publishedOn + '">' + article.publishedOn.split('-').reverse().join('.') + '</time></span>' : '<span>' + (authorLabel ? escape(authorLabel) + ' · ' : '') + 'טיוטה לבדיקה</span>';
  const references = article.references?.length ? '<details class="article-references"><summary>מקורות</summary><div class="article-references-body"><h2 id="research-sources">' + escape(article.referencesTitle || 'מקורות ומחקרים להרחבה') + '</h2><ul>' + article.references.map((reference, index) => '<li' + anchor(searchDocument.references[index]) + '><strong><bdi dir="ltr">' + escape(reference.title) + '</bdi></strong>' + (reference.workTitle ? '<p><em><bdi dir="ltr">' + escape(reference.workTitle) + '</bdi></em></p>' : '') + '<p>' + escape(reference.description) + '</p>' + (reference.note ? '<p class="research-note">' + escape(reference.note) + '</p>' : '') + (reference.url ? '<a href="' + escape(reference.url) + '">' + escape(reference.linkLabel || 'למחקר') + '<span class="sr-only">: ' + escape(reference.title) + '</span> <span aria-hidden="true">←</span></a>' : '') + '</li>').join('') + '</ul></div></details>' : '';
  const next = article.next || {heading: 'רוצים להכיר את המשחקים?', description: 'בקטלוג אפשר לראות מה יש בכל מארז, לאילו גילאים הוא מתאים ואיך משחקים בו.', label: 'לכל המשחקים והכלים', path: 'pages/games/'};
  const schema = !preview ? '<script type="application/ld+json">' + JSON.stringify({
   '@context': 'https://schema.org', '@type': 'Article', headline: article.title, description: article.description,
   inLanguage: 'he', mainEntityOfPage: origin + '/' + route, datePublished: article.publishedOn,
   ...(article.image ? {image: origin + '/' + media[article.image.source].src} : {}),
-  author: {'@type': 'Person', '@id': origin + '/#yoni', name: 'יוני סויסה'},
+  author: professionalProfile.person(origin),
   publisher: {'@type': 'Organization', '@id': origin + '/#organization', name: 'דרך הכלב', url: origin + '/'}
  }).replace(/</g, '\\u003c') + '</script>' : '';
  write(route, layout({

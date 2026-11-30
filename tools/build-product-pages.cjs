@@ -12,6 +12,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
+const professionalProfile = require('./professional-profile.cjs');
 
 const root = path.resolve(__dirname, '..');
 const docs = path.join(root, 'docs');
@@ -173,6 +174,7 @@ function renderPage(product, {media, home, testimonials = []}) {
     ...(image ? {image: [image]} : {}),
     offers: {'@type': 'Offer', url, priceCurrency: 'ILS', price: product.price,
      availability: 'https://schema.org/' + (product.outOfStock ? 'OutOfStock' : 'InStock')}},
+   professionalProfile.person(origin),
    {'@type': 'BreadcrumbList', itemListElement: [
     {'@type': 'ListItem', position: 1, name: 'דרך הכלב', item: absolute('')},
     {'@type': 'ListItem', position: 2, name: 'המשחקים והכלים', item: absolute('pages/games/')},
