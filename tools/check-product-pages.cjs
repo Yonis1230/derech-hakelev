@@ -85,7 +85,7 @@ for (const product of sources.catalog) {
  for (const iframe of iframeTags) {
   assert.ok(!/(?:\s)src=/.test(iframe), 'Video must wait for the shared embed/consent control');
   assert.ok(attribute(iframe, 'data-src'));
-  assert.ok(html.includes('<noscript><p>לצפייה בסרטון ההסבר, השתמשו בקישור ל־YouTube.</p></noscript>'));
+  assert.ok(html.includes('<noscript><p>לצפייה בסרטון ההסבר, השתמשו בקישור ל-YouTube.</p></noscript>'));
  }
  for (const tag of html.match(/<(?:a|img|script|link)\b[^>]*>/g) || []) {
   for (const name of ['href', 'src']) checkReference(attribute(tag, name), directory);

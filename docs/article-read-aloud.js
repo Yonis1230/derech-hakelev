@@ -123,7 +123,7 @@
    voiceChoice.replaceChildren(...hebrew.map((candidate, index) => {
     const option = document.createElement('option');
     option.value = String(index);
-    option.textContent = candidate.name + (candidate.localService ? ' — במכשיר' : ' — שירות מקוון');
+    option.textContent = candidate.name + (candidate.localService ? ' - במכשיר' : ' - שירות מקוון');
     option.selected = candidate === voice;
     return option;
    }));

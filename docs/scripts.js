@@ -28,8 +28,8 @@ document.addEventListener('DOMContentLoaded', () => {
    const host=new URL(frame.dataset.src,location.href).hostname;
    const provider=host.includes('youtube')?'YouTube':'Facebook';
    const notice=document.createElement('div');notice.className='video-placeholder';
-   const text=document.createElement('p');text.textContent=frame.title+'. הפעלת הסרטון תיצור חיבור ל־'+provider+', שעשוי להשתמש בעוגיות ולאסוף נתוני שימוש.';
-   const load=document.createElement('button');load.type='button';load.className='button button-secondary';load.textContent='הפעלת הסרטון מ־'+provider;
+   const text=document.createElement('p');text.textContent=frame.title+'. הפעלת הסרטון תיצור חיבור ל-'+provider+', שעשוי להשתמש בעוגיות ולאסוף נתוני שימוש.';
+   const load=document.createElement('button');load.type='button';load.className='button button-secondary';load.textContent='הפעלת הסרטון מ-'+provider;
    const state={notice,once:false};videos.set(frame,state);
    load.addEventListener('click',()=>{state.once=true;updateVideo(frame,state,false);frame.focus?.({preventScroll:true});});
    notice.append(text,load);frame.before(notice);
@@ -45,7 +45,7 @@ document.addEventListener('DOMContentLoaded', () => {
  function gallery(images,name,tag='',autoPlayMs=0) {
   const el=document.createElement('div');el.className='gallery';el.setAttribute('aria-label','גלריית '+name);
   const sizes=autoPlayMs?'(max-width: 760px) calc(100vw - 36px), 600px':'(max-width: 760px) calc(100vw - 36px), 320px';
-  let img=document.createElement('img');img.alt=name+' — תמונה 1';img.loading=autoPlayMs?'eager':'lazy';
+  let img=document.createElement('img');img.alt=name+' - תמונה 1';img.loading=autoPlayMs?'eager':'lazy';
   if(autoPlayMs)img.fetchPriority='high';
   image(img,images[0],sizes);el.append(img);
   if(tag){const label=document.createElement('span');label.className='gallery-tag';label.textContent=tag;el.append(label);}
@@ -75,7 +75,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if(token!==requestId)return;
     pending=false;el.setAttribute('aria-busy','false');
     if(!photo){requestedIndex=index;return;}
-    photo.alt=name+' — תמונה '+(nextIndex+1);
+    photo.alt=name+' - תמונה '+(nextIndex+1);
     img.replaceWith(photo);img=photo;index=nextIndex;requestedIndex=index;
     count.textContent=(index+1)+' / '+images.length;trimCache();preloadNext();
    }
@@ -89,7 +89,7 @@ document.addEventListener('DOMContentLoaded', () => {
    }
    ['prev','next'].forEach((dir,i)=>{
     const b=document.createElement('button');b.type='button';b.className=dir;b.textContent=i?'←':'→';
-    b.setAttribute('aria-label',(i?'התמונה הבאה':'התמונה הקודמת')+' — '+name);
+    b.setAttribute('aria-label',(i?'התמונה הבאה':'התמונה הקודמת')+' - '+name);
     b.addEventListener('click',()=>{explicitPlay=false;requestedIndex=(requestedIndex+(i?1:-1)+images.length)%images.length;show(requestedIndex);resetTimer();});el.append(b);
    });
    if(autoPlayMs){
@@ -122,21 +122,21 @@ document.addEventListener('DOMContentLoaded', () => {
   if(p.badge){const badge=document.createElement('span');badge.className='product-sticker';badge.textContent=p.badge;copy.prepend(badge);}
   if(featured){const a=document.createElement('a');a.className='card-link';a.href=base+'pages/games/index.html#game-'+p.id;a.textContent='לפרטים ולהזמנה ←';markMeasurement(a,'featured_product_'+p.id,'hero',p.id);bottom.append(a);}
   else{
-   const button=document.createElement('button');button.type='button';button.className='detail-toggle';button.setAttribute('aria-expanded','false');button.setAttribute('aria-controls','details-'+p.id);button.setAttribute('aria-label','לפרטים ולהזמנה — '+p.name);button.innerHTML='לפרטים ולהזמנה <span aria-hidden="true">←</span>';bottom.append(button);
+   const button=document.createElement('button');button.type='button';button.className='detail-toggle';button.setAttribute('aria-expanded','false');button.setAttribute('aria-controls','details-'+p.id);button.setAttribute('aria-label','לפרטים ולהזמנה - '+p.name);button.innerHTML='לפרטים ולהזמנה <span aria-hidden="true">←</span>';bottom.append(button);
    markMeasurement(button,'catalog_details_'+p.id,'catalog',p.id);
    const details=document.createElement('div');details.className='game-details';details.id='details-'+p.id;details.hidden=true;details.append(...content.childNodes);
    const orderLink=details.querySelector('.whatsapp-button');
    if(orderLink)markMeasurement(orderLink,'catalog_order_'+p.id,'catalog',p.id);
    if(orderLink&&!['workbook','escape'].includes(p.id)){
     const delivery=document.createElement('p');delivery.className='product-delivery';
-    delivery.textContent='משלוח עד הבית ב־35 ₪ בלבד · איסוף עצמי ללא עלות מבאר שבע';
+    delivery.textContent='משלוח עד הבית ב-35 ₪ בלבד · איסוף עצמי ללא עלות מבאר שבע';
     orderLink.before(delivery);
    }
    const pageLink=document.createElement('a');pageLink.className='product-page-link';pageLink.href=base+'pages/games/products/'+p.id+'/';pageLink.textContent='לעמוד המלא של '+p.name;details.append(pageLink);
    markMeasurement(pageLink,'catalog_product_page_'+p.id,'catalog',p.id);
    button.addEventListener('click',()=>{
-    const open=details.hidden;details.hidden=!open;button.setAttribute('aria-expanded',String(open));button.innerHTML=open?'סגירת הפרטים <span aria-hidden="true">−</span>':'לפרטים ולהזמנה <span aria-hidden="true">←</span>';
-    button.setAttribute('aria-label',(open?'סגירת הפרטים':'לפרטים ולהזמנה')+' — '+p.name);
+    const open=details.hidden;details.hidden=!open;button.setAttribute('aria-expanded',String(open));button.innerHTML=open?'סגירת הפרטים <span aria-hidden="true">-</span>':'לפרטים ולהזמנה <span aria-hidden="true">←</span>';
+    button.setAttribute('aria-label',(open?'סגירת הפרטים':'לפרטים ולהזמנה')+' - '+p.name);
     details.querySelectorAll('iframe').forEach(frame=>{if(open)prepareVideo(frame);else frame.removeAttribute('src');});
     if(open)measure('product_details_open',{product_id:p.id,placement:button.dataset.measurePlacement});
    });el.append(details);
@@ -146,7 +146,7 @@ document.addEventListener('DOMContentLoaded', () => {
  function createPackOffer(context='catalog'){
   const offer=document.createElement('aside');offer.className='pack-offer';offer.setAttribute('aria-label','מבצע על מארזי הקלפים');
   const heading=context==='advisor'?'h4':'h3';
-  offer.innerHTML='<div class="pack-offer-copy"><'+heading+'>מבצע על מארזי הקלפים</'+heading+'><p class="pack-offer-prices"><strong>2 מארזים ב־320 ₪</strong><span class="pack-offer-separator" aria-hidden="true"> · </span><strong>3 מארזים ב־450 ₪</strong></p><p class="pack-offer-note">המבצע חל על מארזי הקלפים שמחירם 165 ₪ למארז.</p></div><a class="pack-offer-contact">לכמויות אחרות — שלחו הודעה ↗</a>';
+  offer.innerHTML='<div class="pack-offer-copy"><'+heading+'>מבצע על מארזי הקלפים</'+heading+'><p class="pack-offer-prices"><strong>2 מארזים ב-320 ₪</strong><span class="pack-offer-separator" aria-hidden="true"> · </span><strong>3 מארזים ב-450 ₪</strong></p><p class="pack-offer-note">המבצע חל על מארזי הקלפים שמחירם 165 ₪ למארז.</p></div><a class="pack-offer-contact">לכמויות אחרות - שלחו הודעה ↗</a>';
   offer.querySelector('a').href=document.querySelector('.header-contact').href;
   markMeasurement(offer.querySelector('a'),'pack_offer_contact',context==='advisor'?'finder':context);
   return offer;
@@ -197,7 +197,7 @@ document.addEventListener('DOMContentLoaded', () => {
   button.addEventListener('click',async()=>{
    button.disabled=true;button.setAttribute('aria-busy','true');
    try{
-    advisorModule ||= import('./advisor.js?v=20261031-measurement').catch(error=>{advisorModule=undefined;throw error;});
+    advisorModule ||= import('./advisor.js?v=20261130-plain-hyphens').catch(error=>{advisorModule=undefined;throw error;});
     const advisor=await advisorModule;
     const bundleOffer=window.DERECH_BUNDLE_OFFER ? {...window.DERECH_BUNDLE_OFFER,href:base+'pages/games/index.html#bundle-offer'} : null;
     advisor.openGameAdvisor({base,catalog:DERECH_CATALOG,trigger:button,createPackOffer,prepareProductImage:image,bundleOffer});

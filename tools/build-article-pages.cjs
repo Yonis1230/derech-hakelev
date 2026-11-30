@@ -14,6 +14,7 @@ const {articleDocument, searchIndex} = require('./article-search-model.cjs');
 const commentsConfig = require('./article-comments-config.cjs');
 const community = require('./whatsapp-community.cjs');
 const professionalProfile = require('./professional-profile.cjs');
+const normalizeDashes = require('./normalize-dashes.cjs');
 const root = path.resolve(__dirname, '..');
 const docs = path.join(root, 'docs');
 const preview = process.argv.includes('--preview');
@@ -133,7 +134,7 @@ function layout({title, seoTitle, description, route, base, content, schema = ''
  const canonical = origin + '/' + route;
  const metadataTitle = seoTitle || title + ' | דרך הכלב';
  const socialImage = image ? media[image.source].src : 'assets/optimized/brand/logo-128.webp';
- return [
+ return normalizeDashes([
   marker, '<!doctype html>',
   '<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
   '<title>' + escape(metadataTitle) + '</title>',
@@ -144,14 +145,14 @@ function layout({title, seoTitle, description, route, base, content, schema = ''
   image ? '<meta property="og:image:alt" content="' + escape(image.alt) + '">' : '',
   '<link rel="icon" href="' + base + 'assets/optimized/favicon-32.png"><link rel="stylesheet" href="' + base + 'styles.css?v=20261130-dismissible-accessibility">',
   schema,
-  '<script src="' + base + 'scripts.js?v=20261031-measurement" defer></script><script src="' + base + 'accessibility.js?v=20261130-dismissible-accessibility" defer></script><script src="' + base + 'analytics.js?v=20261103-consent-copy" defer></script><script src="' + base + 'measurement.js?v=20261112-community" defer></script>',
+  '<script src="' + base + 'scripts.js?v=20261130-plain-hyphens" defer></script><script src="' + base + 'accessibility.js?v=20261130-dismissible-accessibility" defer></script><script src="' + base + 'analytics.js?v=20261103-consent-copy" defer></script><script src="' + base + 'measurement.js?v=20261112-community" defer></script>',
   route !== 'pages/articles/' ? '<script src="' + base + 'article-share.js?v=20261103-article-sources" defer></script>' : '',
-  route !== 'pages/articles/' ? '<script src="' + base + 'article-read-aloud.js?v=20261105-voice-choice" defer></script>' : '',
+  route !== 'pages/articles/' ? '<script src="' + base + 'article-read-aloud.js?v=20261130-plain-hyphens" defer></script>' : '',
   route !== 'pages/articles/' && commentsConfig.enabled && !preview ? '<script src="' + base + 'article-comments.js?v=20261104-article-tools" defer></script>' : '',
-  route === 'pages/articles/' ? '<script src="' + base + 'article-search-index.js?v=' + searchIndexVersion + '" defer></script><script src="' + base + 'article-search.js?v=20261103-article-search" defer></script>' : '<script src="' + base + 'article-search-target.js?v=20261103-article-search" defer></script>',
+  route === 'pages/articles/' ? '<script src="' + base + 'article-search-index.js?v=' + searchIndexVersion + '" defer></script><script src="' + base + 'article-search.js?v=20261130-plain-hyphens" defer></script>' : '<script src="' + base + 'article-search-target.js?v=20261103-article-search" defer></script>',
   '</head><body data-base="' + base + '" data-page="article"><a class="skip-link" href="#main">דלגו לתוכן</a>' + shared('header', base, route),
   content, shared('footer', base), '</body></html>', ''
- ].join('\n');
+ ].join('\n'));
 }
 
 function write(route, html) {
@@ -278,7 +279,7 @@ for (const article of selected) {
   content: '<main id="main" class="reading-page">' + previewNote() +
    '<nav class="article-breadcrumbs" aria-label="מיקום באתר"><a href="' + (route.startsWith('pages/') ? '../' : base + 'pages/articles/') + '">כל המאמרים</a><span aria-hidden="true">/</span><span aria-current="page">' + escape(article.title) + '</span></nav>' +
    '<article><header class="article-heading"><span class="eyebrow">' + escape(article.category) + '</span><h1' + anchor(searchDocument.title) + '>' + escape(article.title) + '</h1>' +
-   '<div class="article-meta">' + date + '<span>כ־' + Math.max(1, Math.ceil(words / 170)) + ' דקות קריאה</span></div>' + readAloudControls() + shareControls(article, route, 'top', base) + '</header>' +
+   '<div class="article-meta">' + date + '<span>כ-' + Math.max(1, Math.ceil(words / 170)) + ' דקות קריאה</span></div>' + readAloudControls() + shareControls(article, route, 'top', base) + '</header>' +
    (article.image ? '<figure class="article-hero">' + photograph(article, base) + '</figure>' : '') +
    '<div class="article-body"><p' + anchor(searchDocument.intro, 'article-intro') + '>' + inline(article.intro) + '</p>' + opening + body + '</div>' + references + community.invitation('article') + shareControls(article, route, 'bottom', base) + articleComments(article, route) + '</article><aside class="article-next" aria-label="להמשך"><h2>' + escape(next.heading) + '</h2><p>' + escape(next.description) + '</p><a class="button" href="' + base + next.path + '">' + escape(next.label) + ' <span aria-hidden="true">←</span></a></aside></main>'
  }));

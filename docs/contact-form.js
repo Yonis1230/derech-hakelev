@@ -25,7 +25,7 @@
    const values = {name: name.value.trim(), contact: contact.value.trim(), message: message.value.trim()};
    const digits = values.contact.replace(/\D/g, '');
    const email = values.contact.length <= 254 && emailPattern.test(values.contact);
-   const phone = values.contact.length <= 254 && /^\+?[\d\s().\-–—/]+$/.test(values.contact) && digits.length >= 7 && digits.length <= 15;
+   const phone = values.contact.length <= 254 && /^\+?[\d\s().\-\u2013\u2014/]+$/.test(values.contact) && digits.length >= 7 && digits.length <= 15;
    name.setCustomValidity(!values.name || values.name.length > 80 ? 'יש להזין שם, עד 80 תווים.' : '');
    contact.setCustomValidity(!email && !phone ? 'יש להזין מספר טלפון או כתובת אימייל תקינים.' : '');
    message.setCustomValidity(values.message.length > 1000 ? 'אפשר לכתוב הודעה באורך של עד 1,000 תווים.' : '');
@@ -44,7 +44,7 @@
     return;
    }
    if (!production) {
-    notify('תצוגת בדיקה בלבד — הפנייה לא נשלחה. אפשר לשלוח מהאתר הפעיל.', 'preview');
+    notify('תצוגת בדיקה בלבד - הפנייה לא נשלחה. אפשר לשלוח מהאתר הפעיל.', 'preview');
     return;
    }
 

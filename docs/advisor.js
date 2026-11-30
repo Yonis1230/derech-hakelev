@@ -1,4 +1,4 @@
-import {QUESTIONS, recommendGames, recommendBundle} from './advisor-data.js?v=20261021-care-shopping';
+import {QUESTIONS, recommendGames, recommendBundle} from './advisor-data.js?v=20261130-plain-hyphens';
 
 let dialog;
 let content;
@@ -144,7 +144,7 @@ function renderBundle(recommendation) {
 }
 
 function renderResults() {
- progress.textContent = 'סיימנו — אלה האפשרויות שכדאי להכיר';
+ progress.textContent = 'סיימנו - אלה האפשרויות שכדאי להכיר';
  const heading = element('h3', '', 'משחקים שיכולים להתאים לבחירות שלכם');
  heading.tabIndex = -1;
  content.append(heading);

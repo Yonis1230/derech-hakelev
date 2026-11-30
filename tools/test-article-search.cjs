@@ -190,7 +190,7 @@ test('search UI handles empty/search/no-result/clear without URL, history, netwo
  const link = result.children[result.children.length - 1];
  assert.equal(link.href, origin + '/pages/articles/first-article/#section-1-paragraph-1');
  assert.equal(link.textContent, 'למקום במאמר');
- assert.equal(link.attributes['aria-label'], 'למקום במאמר קשר ומשחק — קשר בטוח');
+ assert.equal(link.attributes['aria-label'], 'למקום במאמר קשר ומשחק - קשר בטוח');
  assert.ok(!link.attributes['aria-label'].includes('משחק קשר'));
  assert.ok(!link.href.includes('משחק'));
  h.input.value = 'איןתוצאה';

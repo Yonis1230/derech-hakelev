@@ -2,6 +2,7 @@
 const crypto = require('node:crypto');
 const articleRoute = require('./article-routes.cjs');
 const {plainInline} = require('./article-inline.cjs');
+const normalizeDashes = require('./normalize-dashes.cjs');
 
 function plain(value) {
  return plainInline(value);
@@ -31,7 +32,9 @@ function articleDocument(article) {
   return {heading, rawHeading: section.heading, blocks};
  });
  const references = (article.references || []).map(reference => entry('reference', [reference.title, reference.workTitle, reference.description, reference.note].filter(Boolean).join(' '), 'מקורות'));
- return {title, intro, opening, sections, references, record: {title: article.title, url: 'https://derech-hakelev.com/' + articleRoute(article), entries}};
+ // Keep IDs derived from the original authored text so published deep links
+ // survive typography changes, while the displayed search text uses hyphens.
+ return {title, intro, opening, sections, references, record: {title: normalizeDashes(article.title), url: 'https://derech-hakelev.com/' + articleRoute(article), entries: entries.map(entry => ({...entry, text: normalizeDashes(entry.text), heading: normalizeDashes(entry.heading)}))}};
 }
 
 function searchIndex(articles) {

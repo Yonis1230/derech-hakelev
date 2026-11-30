@@ -2,7 +2,7 @@
 // Owner-approved professional identity, shared by page generators.
 const name = 'יוני סויסה';
 const title = 'קרימינולוג קליני ומטפל רגשי בעזרת כלבים';
-const identity = name + ' – ' + title;
+const identity = name + ' - ' + title;
 const description = 'קרימינולוג קליני (M.A.), בעל תעודת מקצוע מטעם משרד הבריאות, ומטפל רגשי בעזרת כלבים';
 function person(origin = 'https://derech-hakelev.com') {
  return {

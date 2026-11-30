@@ -13,6 +13,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const professionalProfile = require('./professional-profile.cjs');
+const normalizeDashes = require('./normalize-dashes.cjs');
 
 const root = path.resolve(__dirname, '..');
 const docs = path.join(root, 'docs');
@@ -112,7 +113,7 @@ function imageHtml(product, relative, media, base, index) {
  const source = first ? entry.src : entry.srcset.split(',')[0].trim().split(/\s+/)[0];
  const attributes = first ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"';
  const sizes = first ? '(max-width: 760px) calc(100vw - 36px), 560px' : '(max-width: 760px) 140px, 180px';
- return '<img src="' + escapeHtml(base + source) + '" srcset="' + escapeHtml(srcset) + '" sizes="' + sizes + '" width="' + entry.width + '" height="' + entry.height + '" decoding="async" ' + attributes + ' alt="' + escapeHtml(product.name + ' — תמונה ' + (index + 1)) + '">';
+ return '<img src="' + escapeHtml(base + source) + '" srcset="' + escapeHtml(srcset) + '" sizes="' + sizes + '" width="' + entry.width + '" height="' + entry.height + '" decoding="async" ' + attributes + ' alt="' + escapeHtml(product.name + ' - תמונה ' + (index + 1)) + '">';
 }
 
 function mediaHtml(product, media, base, videos) {
@@ -133,7 +134,7 @@ function mediaHtml(product, media, base, videos) {
   const prepared = iframe.replace(/\bsrc="/g, 'data-src="').replace(/\sloading="[^"]*"/g, '').replace('<iframe', '<iframe loading="lazy"');
   // A plain link also works when JavaScript or optional video embeds are off.
   const watch = source.replace('https://www.youtube.com/embed/', 'https://www.youtube.com/watch?v=');
-  output.push('<div class="product-video card-video">' + prepared + '</div><noscript><p>לצפייה בסרטון ההסבר, השתמשו בקישור ל־YouTube.</p></noscript><p><a href="' + escapeHtml(watch) + '">לצפייה בסרטון ההסבר ב־YouTube</a></p>');
+  output.push('<div class="product-video card-video">' + prepared + '</div><noscript><p>לצפייה בסרטון ההסבר, השתמשו בקישור ל-YouTube.</p></noscript><p><a href="' + escapeHtml(watch) + '">לצפייה בסרטון ההסבר ב-YouTube</a></p>');
  }
  return output.join('\n');
 }
@@ -146,7 +147,7 @@ function reviewsHtml(product, reviews, base) {
  if (!reviews.length) return '';
  const cards = reviews.map((review, index) => `<article class="testimonial-card" role="listitem" data-testimonial-id="${escapeHtml(review.id)}">
 <small class="testimonial-context">${escapeHtml(review.context || product.name)}</small>
-<a class="testimonial-open" href="${escapeHtml(base + review.image)}" aria-label="${escapeHtml('פתיחת ההמלצה המקורית — ' + (review.context || product.name))}">${index < 3 ? `<img class="testimonial-photo" src="${escapeHtml(base + review.thumbnail)}" width="${review.width}" height="${review.height}" loading="lazy" decoding="async" alt="">` : ''}<span class="testimonial-open-label">לקריאת ההמלצה המלאה <span aria-hidden="true">↗</span></span></a>
+<a class="testimonial-open" href="${escapeHtml(base + review.image)}" aria-label="${escapeHtml('פתיחת ההמלצה המקורית - ' + (review.context || product.name))}">${index < 3 ? `<img class="testimonial-photo" src="${escapeHtml(base + review.thumbnail)}" width="${review.width}" height="${review.height}" loading="lazy" decoding="async" alt="">` : ''}<span class="testimonial-open-label">לקריאת ההמלצה המלאה <span aria-hidden="true">↗</span></span></a>
 <blockquote class="testimonial-quote">${escapeHtml(review.quote)}</blockquote>
 <small class="testimonial-source">${escapeHtml(review.label || '')}</small></article>`).join('\n');
  return `<section class="section testimonials-section game-testimonials product-testimonials" id="product-testimonials" data-testimonials-source="DERECH_GAME_TESTIMONIALS" data-testimonials-product="${escapeHtml(product.id)}" aria-labelledby="product-testimonials-title" data-clarity-mask="true" style="--testimonial-columns:${Math.min(3, reviews.length)}">
@@ -162,7 +163,7 @@ function renderPage(product, {media, home, testimonials = []}) {
  const route = 'pages/games/products/' + product.id + '/';
  const base = '../../../../';
  const url = absolute(route);
- const title = product.name + ' | משחקים וכלים — דרך הכלב';
+ const title = product.name + ' | משחקים וכלים - דרך הכלב';
  const chrome = sharedLayout(home, base);
  const content = productContent(product);
  const reviews = reviewsForProduct(product.id, testimonials);
@@ -204,13 +205,13 @@ ${chrome.fonts}
 <link rel="stylesheet" href="${base}styles.css?v=20261130-dismissible-accessibility">
 <script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>
 <script src="${base}media.js?v=${version}" defer></script>
-<script src="${base}catalog.js?v=${version}" defer></script>
-<script src="${base}scripts.js?v=${version}" defer></script>
+<script src="${base}catalog.js?v=20261130-plain-hyphens" defer></script>
+<script src="${base}scripts.js?v=20261130-plain-hyphens" defer></script>
 <script src="${base}accessibility.js?v=20261130-dismissible-accessibility" defer></script>
 <script src="${base}analytics.js?v=20261103-consent-copy" defer></script>
 <script src="${base}measurement.js?v=20261112-community" defer></script>
-<script src="${base}contact-form.js?v=20261102-contact-form" defer></script>
-${reviews.length ? `<script src="${base}game-testimonials-data.js?v=${version}" defer></script>\n<script src="${base}testimonials.js?v=${version}" defer></script>` : ''}
+<script src="${base}contact-form.js?v=20261130-plain-hyphens" defer></script>
+${reviews.length ? `<script src="${base}game-testimonials-data.js?v=${version}" defer></script>\n<script src="${base}testimonials.js?v=20261130-plain-hyphens" defer></script>` : ''}
 </head>
 <body data-base="${base}" data-page="product" data-product-id="${escapeHtml(product.id)}">
 <a class="skip-link" href="#main">דלגו לתוכן</a>
@@ -224,7 +225,7 @@ ${product.badge ? '<p class="product-badge">' + escapeHtml(product.badge) + '</p
 <h1 id="product-title">${escapeHtml(product.name)}</h1>
 <p class="lead">${escapeHtml(product.summary)}</p>
 <p class="product-price"><strong>${product.price} ₪</strong>${product.outOfStock ? ' · אזל מהמלאי' : ''}</p>
-${physical ? '<p class="product-delivery">משלוח עד הבית ב־35 ₪ בלבד · איסוף עצמי ללא עלות מבאר שבע</p>' : ''}
+${physical ? '<p class="product-delivery">משלוח עד הבית ב-35 ₪ בלבד · איסוף עצמי ללא עלות מבאר שבע</p>' : ''}
 ${order('product_top')}
 </section>
 <section class="product-gallery" aria-label="${escapeHtml('תמונות וסרטונים של ' + product.name)}">
@@ -250,7 +251,7 @@ function build({check = false} = {}) {
  let changed = 0;
  for (const product of sources.catalog) {
   const destination = path.join(docs, 'pages', 'games', 'products', product.id, 'index.html');
-  const html = renderPage(product, sources);
+  const html = normalizeDashes(renderPage(product, sources));
   const existing = fs.existsSync(destination) ? fs.readFileSync(destination, 'utf8') : null;
   if (existing === html) continue;
   if (check) throw new Error('Product page is missing or stale: ' + path.relative(root, destination));

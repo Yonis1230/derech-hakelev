@@ -24,7 +24,7 @@
    const start = cursor;
    cursor += character.length;
    const folded = character.normalize('NFKD').toLowerCase().replace(/\p{M}/gu, '')
-    .replace(/[’‘`´׳]/g, "'").replace(/[“”„״]/g, '"').replace(/[‐‑‒–—−]/g, '-');
+    .replace(/[’‘`´׳]/g, "'").replace(/[“”„״]/g, '"').replace(/[\u2010-\u2015\u2212]/g, '-');
    if (!folded && offsets.length) offsets[offsets.length - 1].end = cursor;
    for (const point of folded) {
     normalized += point;
@@ -156,7 +156,7 @@
   if (!state.query) return 'חפשו מילה או נושא מתוך המאמרים.';
   if (!state.total) return 'לא נמצאו תוצאות. אפשר לנסות מילה אחרת.';
   let text = state.total === 1 ? 'נמצא קטע אחד' : 'נמצאו ' + state.total + ' קטעים';
-  text += state.articleCount === 1 ? ' במאמר אחד.' : ' ב־' + state.articleCount + ' מאמרים.';
+  text += state.articleCount === 1 ? ' במאמר אחד.' : ' ב-' + state.articleCount + ' מאמרים.';
   if (state.total > state.visible) text += ' מוצגים ' + state.visible + ' קטעים מתוך ' + state.total + '. נסו חיפוש ממוקד יותר.';
   return text;
  }
@@ -205,7 +205,7 @@
      if (excerpt.suffix) paragraph.append(doc.createTextNode(' …'));
      const link = element('a', 'article-search-link', 'למקום במאמר');
      link.href = group.url + '#' + entry.id;
-     link.setAttribute('aria-label', 'למקום במאמר ' + group.title + (entry.heading ? ' — ' + entry.heading : ''));
+     link.setAttribute('aria-label', 'למקום במאמר ' + group.title + (entry.heading ? ' - ' + entry.heading : ''));
      result.append(paragraph, link);
      section.append(result);
     }

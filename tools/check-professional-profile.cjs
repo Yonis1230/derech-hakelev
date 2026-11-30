@@ -1,6 +1,7 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const profile=require('./professional-profile.cjs');
+const normalizeDashes=require('./normalize-dashes.cjs');
 const articles=require('./articles-content.cjs').filter(article=>article.status==='approved');
 const route=require('./article-routes.cjs');
 const root=path.resolve(__dirname,'../docs');
@@ -29,8 +30,8 @@ for(const article of articles){
  assert(html.match(/<div class="article-meta">[\s\S]*?<\/div>/)[0].includes(profile.identity));
  const schema=schemas(html).find(node=>node['@type']==='Article');
  personMatches(schema.author);
- assert.equal(schema.headline,article.title);
- assert.equal(schema.description,article.description);
+ assert.equal(schema.headline,normalizeDashes(article.title));
+ assert.equal(schema.description,normalizeDashes(article.description));
  assert.equal(schema.datePublished,article.publishedOn);
 }
 let products=0;

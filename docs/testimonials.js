@@ -157,12 +157,12 @@
    if (!viewer) buildViewer();
    returnFocus = button;
    const description = describe(item);
-   viewer.setAttribute('aria-label', description ? 'המלצה מקורית — ' + description : 'המלצה מקורית');
+   viewer.setAttribute('aria-label', description ? 'המלצה מקורית - ' + description : 'המלצה מקורית');
    viewerCaption.textContent = description;
    viewerText.textContent = item.fullText || '';
    viewerText.hidden = !item.fullText;
    viewerStatus.textContent = '';
-   viewerImage.alt = 'צילום ההמלצה המלאה' + (description ? ' — ' + description : '') + (!item.fullText && item.quote ? '. ' + item.quote : '');
+   viewerImage.alt = 'צילום ההמלצה המלאה' + (description ? ' - ' + description : '') + (!item.fullText && item.quote ? '. ' + item.quote : '');
    if (item.width) viewerImage.width = item.width;
    if (item.height) viewerImage.height = item.height;
    document.body.classList.add('testimonial-viewer-open');
@@ -188,7 +188,7 @@
     button.className = 'testimonial-open';
     button.dataset.testimonialIndex = String(itemIndex);
     const description = describe(item);
-    button.setAttribute('aria-label', 'פתיחת ההמלצה המקורית' + (description ? ' — ' + description : ''));
+    button.setAttribute('aria-label', 'פתיחת ההמלצה המקורית' + (description ? ' - ' + description : ''));
     const openLabel = document.createElement('span');
     openLabel.className = 'testimonial-open-label';
     openLabel.textContent = 'לקריאת ההמלצה המלאה ↗';
@@ -234,7 +234,7 @@
    status.setAttribute('aria-live', userInitiated ? 'polite' : 'off');
    status.dir = 'ltr';
    status.textContent = (count === 1 ? String(start + 1) : indices[count - 1] >= start
-    ? (start + 1) + '–' + (indices[count - 1] + 1) : indices.map(value => value + 1).join(', ')) + ' / ' + items.length;
+    ? (start + 1) + '-' + (indices[count - 1] + 1) : indices.map(value => value + 1).join(', ')) + ' / ' + items.length;
   }
 
   function move(direction, userInitiated) {
