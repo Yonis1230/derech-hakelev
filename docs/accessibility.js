@@ -2,6 +2,7 @@
 (() => {
  'use strict';
  const storageKey = 'derech-display-preferences-v1';
+ const hiddenKey = 'derech-accessibility-launcher-hidden-v1';
  const options = [
   {key: 'largeText', className: 'a11y-large-text', label: 'הגדלת טקסט'},
   {key: 'highContrast', className: 'a11y-high-contrast', label: 'ניגודיות גבוהה'},
@@ -46,6 +47,21 @@
   body.setAttribute('d', 'M4 8l8 2 8-2M12 10v5m0 0-4 7m4-7 4 7');
   icon.append(head, body);
   trigger.append(icon);
+  const launcher = document.createElement('div');
+  launcher.className = 'accessibility-launcher';
+  const dismiss = document.createElement('button');
+  dismiss.type = 'button';
+  dismiss.className = 'accessibility-dismiss';
+  dismiss.textContent = '×';
+  dismiss.setAttribute('aria-label', 'הסתרת כפתור הנגישות');
+  dismiss.title = 'הסתרת כפתור הנגישות';
+  launcher.append(dismiss, trigger);
+  const restore = document.createElement('button');
+  restore.type = 'button';
+  restore.className = 'accessibility-restore';
+  restore.textContent = 'הצגת כפתור הנגישות';
+  let launcherHidden = false;
+  try { launcherHidden = localStorage.getItem(hiddenKey) === 'true'; } catch { /* Use this page's state when storage is unavailable. */ }
 
   const dialog = document.createElement('dialog');
   dialog.id = 'accessibility-menu';
@@ -93,18 +109,51 @@
   reset.type = 'button';
   reset.className = 'accessibility-reset';
   reset.textContent = 'איפוס התצוגה';
+  const hide = document.createElement('button');
+  hide.type = 'button';
+  hide.className = 'accessibility-hide';
+  hide.textContent = 'הסתרת הכפתור הצף';
+  const hideHint = document.createElement('p');
+  hideHint.className = 'accessibility-hide-hint';
+  hideHint.textContent = 'אפשר להחזיר אותו באמצעות „הצגת כפתור הנגישות” בתחתית העמוד. התאמות התצוגה נשארות פעילות.';
   const statement = document.createElement('a');
   statement.className = 'accessibility-statement';
   statement.href = (document.body.dataset.base || '') + 'pages/accessibility/';
   statement.textContent = 'נגישות באתר ויצירת קשר';
-  actions.append(reset, statement);
+  actions.append(reset, hide, statement);
   const status = document.createElement('p');
   status.className = 'accessibility-status';
   status.setAttribute('role', 'status');
   status.setAttribute('aria-live', 'polite');
   status.setAttribute('aria-atomic', 'true');
-  dialog.append(heading, fieldset, actions, status);
-  document.body.append(trigger, dialog);
+  dialog.append(heading, fieldset, actions, hideHint, status);
+  document.body.append(launcher, dialog);
+  (document.querySelector('.site-footer') || document.body).append(restore);
+  function applyVisibility() {
+   launcher.hidden = launcherHidden;
+   restore.hidden = !launcherHidden;
+  }
+  function hideLauncher() {
+   launcherHidden = true;
+   applyVisibility();
+   try { localStorage.setItem(hiddenKey, 'true'); } catch { /* Hiding still works for this page. */ }
+   if (dialog.open) dialog.close();
+   else focusContent();
+  }
+  function focusContent() {
+   const content = document.querySelector('main') || restore;
+   if (!content.hasAttribute('tabindex')) content.setAttribute('tabindex', '-1');
+   content.focus({preventScroll: true});
+  }
+  dismiss.addEventListener('click', hideLauncher);
+  hide.addEventListener('click', hideLauncher);
+  restore.addEventListener('click', () => {
+   launcherHidden = false;
+   applyVisibility();
+   try { localStorage.removeItem(hiddenKey); } catch { /* Restoring still works for this page. */ }
+   trigger.focus({preventScroll: true});
+  });
+  applyVisibility();
 
   function apply() {
    for (const option of options) {
@@ -127,7 +176,8 @@
   close.addEventListener('click', () => dialog.close());
   dialog.addEventListener('close', () => {
    trigger.setAttribute('aria-expanded', 'false');
-   trigger.focus({preventScroll: true});
+   if (launcherHidden) focusContent();
+   else trigger.focus({preventScroll: true});
   });
   reset.addEventListener('click', () => {
    preferences = Object.fromEntries(options.map(option => [option.key, false]));

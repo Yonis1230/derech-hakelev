@@ -600,10 +600,17 @@ body:has(.analytics-consent:not([hidden])) .floating-contact,body:has(dialog[ope
 @media(max-width:360px){.testimonial-quote{font-size:22px}}
 @media(prefers-reduced-motion:reduce){.testimonials-stage{transition:none}}
 /* Local display preferences. No external widget or measurement service. */
-.accessibility-trigger{position:fixed;inset-inline-end:10px;top:50%;transform:translateY(-50%);z-index:45;width:48px;height:48px;border:2px solid white;border-radius:50%;display:grid;place-items:center;padding:0;background:#225c75;color:white;box-shadow:0 3px 15px #302f2926}
+.accessibility-launcher{position:fixed;inset-inline-end:10px;top:50%;transform:translateY(-50%);z-index:45;display:flex;align-items:center;gap:4px}
+.accessibility-trigger{width:48px;height:48px;border:2px solid white;border-radius:50%;display:grid;place-items:center;padding:0;background:#225c75;color:white;box-shadow:0 3px 15px #302f2926;cursor:pointer}
+.accessibility-dismiss{width:32px;min-height:44px;padding:0;border:1px solid #225c75;border-radius:8px;background:var(--cream);color:#163e50;font:inherit;font-size:24px;line-height:1;cursor:pointer}
+.accessibility-launcher[hidden],.accessibility-restore[hidden]{display:none}
+.accessibility-restore{background:transparent;border:0;padding:10px;color:inherit;text-decoration:underline;text-underline-offset:4px;font:inherit;cursor:pointer}
+.accessibility-hide{min-height:44px;padding:9px 13px;border:1px solid var(--line);border-radius:7px;background:var(--cream);color:var(--ink);font:inherit;cursor:pointer}
+.accessibility-hide-hint{font-size:14px;line-height:1.7;margin-block:16px 0;color:var(--ink)}
+.accessibility-dismiss:focus-visible,.accessibility-restore:focus-visible,.accessibility-hide:focus-visible{outline:3px solid currentColor;outline-offset:3px}
 .accessibility-icon{display:block;width:28px;height:28px}
-body:has(.analytics-consent:not([hidden])) .accessibility-trigger{top:30%}
-body:has(dialog[open]) .accessibility-trigger{visibility:hidden}
+body:has(.analytics-consent:not([hidden])) .accessibility-launcher{top:30%}
+body:has(dialog[open]) .accessibility-launcher{visibility:hidden}
 .accessibility-dialog{width:min(400px,calc(100% - 28px));max-height:calc(100dvh - 28px);padding:24px;border:1px solid var(--line);border-radius:18px;background:var(--cream);color:var(--ink);overflow:auto;overscroll-behavior:contain;box-shadow:0 18px 70px #302f2933}
 .accessibility-dialog::backdrop{background:#25251e99}
 .accessibility-heading{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:20px}

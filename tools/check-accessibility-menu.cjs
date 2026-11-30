@@ -5,6 +5,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 const source = fs.readFileSync(path.join(__dirname, '../docs/accessibility.js'), 'utf8');
 const storageKey = 'derech-display-preferences-v1';
+const hiddenKey = 'derech-accessibility-launcher-hidden-v1';
 const defaults = {largeText: false, highContrast: false, highlightLinks: false};
 
 function fixture({saved, blockedStorage = false, readyState = 'complete', base = '../../', seed = {}} = {}) {
@@ -37,6 +38,7 @@ function fixture({saved, blockedStorage = false, readyState = 'complete', base =
   append(...children) { for (const child of children) { child.parentNode = this; this.children.push(child); } }
   setAttribute(name, value) { this.attributes.set(name, String(value)); }
   getAttribute(name) { return this.attributes.get(name) ?? null; }
+  hasAttribute(name) { return this.attributes.has(name); }
   addEventListener(name, fn) { this.events.set(name, [...(this.events.get(name) || []), fn]); }
   emit(name) {
    const event = {type: name, target: this, defaultPrevented: false, preventDefault() { this.defaultPrevented = true; }};
@@ -53,7 +55,8 @@ function fixture({saved, blockedStorage = false, readyState = 'complete', base =
   createElement(tagName) { assert(!['SCRIPT', 'IFRAME', 'IMG'].includes(tagName.toUpperCase()), 'Menu must not introduce external resources'); return new Element(tagName, this); },
   createElementNS(namespace, tagName) { assert.equal(namespace, 'http://www.w3.org/2000/svg'); return new Element(tagName, this); },
   addEventListener(name, fn) { this.events.set(name, [...(this.events.get(name) || []), fn]); },
-  getElementById(id) { return descendants(this.body).find(node => node.id === id) || null; }
+  getElementById(id) { return descendants(this.body).find(node => node.id === id) || null; },
+  querySelector(selector) { return selector === '.site-footer' ? descendants(this.body).find(node => node.className === 'site-footer') || null : selector === 'main' ? this.getElementById('existing-content') : null; }
  };
  document.body = new Element('body', document);
  document.body.dataset.base = base;
@@ -61,6 +64,9 @@ function fixture({saved, blockedStorage = false, readyState = 'complete', base =
  const unrelated = document.createElement('main');
  unrelated.id = 'existing-content';
  document.body.append(unrelated);
+ const footer = document.createElement('footer');
+ footer.className = 'site-footer';
+ document.body.append(footer);
  document.activeElement = unrelated;
  const localStorage = {};
  for (const [method, operation] of Object.entries({getItem: key => storage.get(key) ?? null, setItem: (key, value) => storage.set(key, value), removeItem: key => storage.delete(key)})) {
@@ -162,7 +168,7 @@ test('each option independently updates display, native checked state and only a
  assert.equal(env.document.body.classList.contains('a11y-high-contrast'), false);
  assert.equal(env.document.body.classList.contains('a11y-large-text'), true);
  assert.match(env.byClass('accessibility-status').textContent, /בוטלה/);
- assert(env.storageOperations.every(operation => operation.key === storageKey));
+ assert(env.storageOperations.every(operation => [storageKey, hiddenKey].includes(operation.key)));
 });
 
 test('valid preferences survive a new page and statement links respect nested page base paths', () => {
@@ -213,4 +219,45 @@ test('blocked storage permits opening, toggling, reset and closing without affec
  assert.equal(env.requests.length, 0);
 });
 
+test('dismiss hides the complete launcher, preserves reading position and settings, and persists on another page', () => {
+ const env = fixture();
+ env.toggle('largeText', true);
+ env.click(env.byClass('accessibility-dismiss'));
+ assert.equal(env.byClass('accessibility-launcher').hidden, true);
+ assert.equal(env.byClass('accessibility-restore').hidden, false);
+ assert.equal(env.byClass('accessibility-restore').parentNode.className, 'site-footer');
+ assert.equal(env.storage.get(hiddenKey), 'true');
+ assert(env.document.body.classList.contains('a11y-large-text'));
+ assert.equal(env.document.activeElement, env.unrelated);
+ assert.equal(env.unrelated.lastFocusOptions.preventScroll, true);
+ const next = fixture({seed:Object.fromEntries(env.storage)});
+ assert.equal(next.byClass('accessibility-launcher').hidden, true);
+ assert(next.input('largeText').checked);
+ next.click(next.byClass('accessibility-restore'));
+ assert.equal(next.byClass('accessibility-launcher').hidden, false);
+ assert.equal(next.byClass('accessibility-restore').hidden, true);
+ assert.equal(next.document.activeElement, next.trigger);
+ assert.equal(next.storage.has(hiddenKey), false);
+ assert.equal(fixture({seed:Object.fromEntries(next.storage)}).byClass('accessibility-launcher').hidden, false);
+});
+test('menu hide closes safely without focusing a hidden trigger and keeps display settings active', () => {
+ const env = fixture();
+ env.click(env.trigger);
+ env.toggle('highContrast', true);
+ env.click(env.byClass('accessibility-hide'));
+ assert.equal(env.dialog.open, false);
+ assert.equal(env.trigger.getAttribute('aria-expanded'), 'false');
+ assert.equal(env.document.activeElement, env.unrelated);
+ assert(env.document.body.classList.contains('a11y-high-contrast'));
+ assert.equal(env.byClass('accessibility-launcher').hidden, true);
+});
+test('blocked storage still permits dismissing and restoring without touching analytics consent', () => {
+ const env = fixture({blockedStorage:true,seed:{'derech-analytics-consent-v1':'granted'}});
+ env.click(env.byClass('accessibility-dismiss'));
+ assert.equal(env.byClass('accessibility-launcher').hidden, true);
+ env.click(env.byClass('accessibility-restore'));
+ assert.equal(env.byClass('accessibility-launcher').hidden, false);
+ assert.equal(env.storage.get('derech-analytics-consent-v1'), 'granted');
+ assert.equal(env.requests.length, 0);
+});
 console.log(`${count} accessibility menu checks passed. Browser keyboard, contrast and mobile layout checks remain separate.`);

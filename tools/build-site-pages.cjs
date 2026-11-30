@@ -28,6 +28,7 @@ ${commentsPrivacy}
 {id:'accessibility',title:'נגישות באתר',description:'כלי עזר לגלישה, שימוש במקלדת ודרכי יצירת קשר לקבלת סיוע בנגישות באתר דרך הכלב.',content:`
 <p>חשוב לי שתוכלו לגלוש באתר בנוחות, להכיר את המפגשים ולמצוא את המשחקים והמידע שאתם צריכים.</p>
 <h2>כלי עזר לגלישה</h2><p>כפתור הנגישות הצף בצד המסך פותח אפשרויות להגדלת הטקסט, לניגודיות גבוהה ולהדגשת קישורים. אפשר לבחור את ההתאמות שמתאימות לכם ולבטל אותן בכל שלב באמצעות „איפוס התצוגה”. הבחירה נשמרת בדפדפן שלכם.</p>
+<p>אם הכפתור הצף מפריע לקריאה, אפשר להסתיר אותו בלחיצה על האיקס שלצדו או באמצעות „הסתרת הכפתור הצף” בתפריט הנגישות. אפשר להחזיר אותו בלחיצה על „הצגת כפתור הנגישות” בתחתית העמוד. ההסתרה נשמרת בדפדפן גם במעבר בין עמודים ואינה מבטלת התאמות תצוגה שכבר הופעלו.</p>
 <h2>האזנה למאמרים</h2><p>בתחילת כל מאמר יש אפשרות להקראה, עם השהיה, המשך, עצירה ובחירת מהירות. ההקראה זמינה במכשירים ובדפדפנים שבהם מותקן או זמין קול בעברית.</p>
 <h2>שימוש במקלדת ובהגדלת התצוגה</h2><ul><li>אפשר לעבור בין קישורים וכפתורים בעזרת <bdi dir="ltr">Tab</bdi>, ולחזור אחורה בעזרת <bdi dir="ltr">Shift + Tab</bdi>.</li><li>להפעלת קישור לחצו <bdi dir="ltr">Enter</bdi>. להפעלת כפתור אפשר להשתמש גם במקש הרווח.</li><li>הקישור „דלגו לתוכן” בתחילת העמוד מאפשר להגיע ישירות לתוכן הראשי.</li><li>לסגירת חלון פתוח אפשר להשתמש בכפתור הסגירה או במקש <bdi dir="ltr">Escape</bdi>.</li><li>באזורים שבהם התמונות או ההמלצות מתחלפות אוטומטית, אפשר לעצור אותן בכפתור „השהיה”.</li><li>להגדלה נוספת אפשר להשתמש בכלי ההגדלה של הדפדפן. במחשב: <bdi dir="ltr">Ctrl + +</bdi>, וב־Mac: <bdi dir="ltr">Command + +</bdi>.</li></ul>
 <h2>מידע מתוך תמונות וסרטונים</h2><p>לצד צילומי ההמלצות מופיעים קטעים נבחרים בטקסט. אם תרצו לקבל את שאר המידע שבצילום, או אם קשה להשתמש בסרטון או בפעילות באתר חיצוני, מוזמנים לפנות אליי ואעזור לקבל את המידע.</p>
@@ -56,8 +57,8 @@ for(const p of pages){
  const html=`<!doctype html>\n<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escape(p.title)} | דרך הכלב</title><meta name="description" content="${escape(p.description)}"><link rel="canonical" href="${url}">
 <meta property="og:title" content="${escape(p.title)} | דרך הכלב"><meta property="og:description" content="${escape(p.description)}"><meta property="og:url" content="${url}"><meta property="og:type" content="website"><meta property="og:locale" content="he_IL"><meta property="og:image" content="https://derech-hakelev.com/assets/optimized/brand/logo-128.webp">
-<link rel="icon" href="../../assets/optimized/favicon-32.png"><link rel="stylesheet" href="../../styles.css?v=20261112-community">
-<script src="../../scripts.js?v=20261031-measurement" defer></script><script src="../../accessibility.js?v=20261031-accessibility-menu" defer></script><script src="../../analytics.js?v=20261103-consent-copy" defer></script><script src="../../measurement.js?v=20261112-community" defer></script></head>
+<link rel="icon" href="../../assets/optimized/favicon-32.png"><link rel="stylesheet" href="../../styles.css?v=20261130-dismissible-accessibility">
+<script src="../../scripts.js?v=20261031-measurement" defer></script><script src="../../accessibility.js?v=20261130-dismissible-accessibility" defer></script><script src="../../analytics.js?v=20261103-consent-copy" defer></script><script src="../../measurement.js?v=20261112-community" defer></script></head>
 <body data-base="../../"><a class="skip-link" href="#main">דלגו לתוכן</a>${header}
 <main id="main" class="information-page"><h1>${escape(p.title)}</h1>${contactMarkers(p.content)}</main>${footer}</body></html>\n`;
  const dir=path.join(docs,'pages',p.id);fs.mkdirSync(dir,{recursive:true});fs.writeFileSync(path.join(dir,'index.html'),html);

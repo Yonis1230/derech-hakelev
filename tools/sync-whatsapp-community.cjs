@@ -18,7 +18,7 @@ function visit(directory) {
     if (footer.includes('<!-- community:footer:start -->')) return footer.replace(/<!-- community:footer:start -->[\s\S]*?<!-- community:footer:end -->/, community.footer());
     return footer.replace(/(<a\b[^>]*href="https:\/\/www\.tiktok\.com\/[^>]*>[\s\S]*?<\/a>)/, '$1\n' + community.footer());
    });
-   html = html.replace(/measurement\.js\?v=[^"\s]+/g, 'measurement.js?v=20261112-community').replace(/styles\.css\?v=[^"\s]+/g, 'styles.css?v=20261112-community');
+   html = html.replace(/measurement\.js\?v=[^"\s]+/g, 'measurement.js?v=20261112-community').replace(/styles\.css\?v=[^"\s]+/g, 'styles.css?v=20261130-dismissible-accessibility');
    if (html !== original) fs.writeFileSync(file, html);
   }
  }
