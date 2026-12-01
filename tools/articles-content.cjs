@@ -5593,8 +5593,8 @@ module.exports = [
    }
   ],
   "image": {
-   "source": "assets/images/home/slider/pic99.webp",
-   "alt": "ילד מחבק כלב גולדן רטריבר על דשא סינתטי, כשפני הילד מכוסים בסמל סמיילי.",
+   "source": "assets/images/articles/fears-anxiety-children-dog-therapy.webp",
+   "alt": "ילד יושב על ספה ומחבק כלב, לצד שולחן עם קלפי המשחק הדרך אל החוסן. פני הילד מכוסים בסמל.",
    "caption": "צילום להמחשה מתוך הפעילות של דרך הכלב."
   },
   "next": {

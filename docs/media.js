@@ -6,36 +6,17 @@ window.DERECH_MEDIA = {
     "width": 960,
     "height": 532
   },
-  "assets/images/home/slider/board-game-activity.webp": {
-    "src": "assets/optimized/home/slider/board-game-activity-960.webp",
-    "srcset": "assets/optimized/home/slider/board-game-activity-480.webp 480w, assets/optimized/home/slider/board-game-activity-960.webp 960w",
-    "width": 960,
-    "height": 899
-  },
-  "assets/images/home/slider/children-and-dogs.webp": {
-    "src": "assets/optimized/home/slider/children-and-dogs-960.webp",
-    "srcset": "assets/optimized/home/slider/children-and-dogs-480.webp 480w, assets/optimized/home/slider/children-and-dogs-960.webp 960w",
-    "width": 960,
-    "height": 1151
-  },
-  "assets/images/home/slider/dogs-rope-activity.webp": {
-    "src": "assets/optimized/home/slider/dogs-rope-activity-960.webp",
-    "srcset": "assets/optimized/home/slider/dogs-rope-activity-480.webp 480w, assets/optimized/home/slider/dogs-rope-activity-960.webp 960w",
-    "width": 960,
-    "height": 1280
-  },
-  "assets/images/home/slider/dog-paw-activity.webp": {
-    "src": "assets/optimized/home/slider/dog-paw-activity-960.webp",
-    "srcset": "assets/optimized/home/slider/dog-paw-activity-480.webp 480w, assets/optimized/home/slider/dog-paw-activity-960.webp 960w",
-    "width": 960,
-    "height": 721
-  },
-
   "assets/images/articles/dog-therapy-nursing-wards.webp": {
     "src": "assets/optimized/articles/dog-therapy-nursing-wards-960.webp",
     "srcset": "assets/optimized/articles/dog-therapy-nursing-wards-480.webp 480w, assets/optimized/articles/dog-therapy-nursing-wards-960.webp 960w",
     "width": 960,
     "height": 935
+  },
+  "assets/images/articles/fears-anxiety-children-dog-therapy.webp": {
+    "src": "assets/optimized/articles/fears-anxiety-children-dog-therapy-960.webp",
+    "srcset": "assets/optimized/articles/fears-anxiety-children-dog-therapy-480.webp 480w, assets/optimized/articles/fears-anxiety-children-dog-therapy-960.webp 960w",
+    "width": 960,
+    "height": 919
   },
   "assets/images/articles/frustration-children-dog-therapy.jpg": {
     "src": "assets/optimized/articles/frustration-children-dog-therapy-960.webp",
@@ -492,6 +473,30 @@ window.DERECH_MEDIA = {
     "srcset": "assets/optimized/games/reviews/b6-480.webp 480w, assets/optimized/games/reviews/b6-960.webp 960w",
     "width": 960,
     "height": 286
+  },
+  "assets/images/home/slider/board-game-activity.webp": {
+    "src": "assets/optimized/home/slider/board-game-activity-960.webp",
+    "srcset": "assets/optimized/home/slider/board-game-activity-480.webp 480w, assets/optimized/home/slider/board-game-activity-960.webp 960w",
+    "width": 960,
+    "height": 899
+  },
+  "assets/images/home/slider/children-and-dogs.webp": {
+    "src": "assets/optimized/home/slider/children-and-dogs-960.webp",
+    "srcset": "assets/optimized/home/slider/children-and-dogs-480.webp 480w, assets/optimized/home/slider/children-and-dogs-960.webp 960w",
+    "width": 960,
+    "height": 1151
+  },
+  "assets/images/home/slider/dog-paw-activity.webp": {
+    "src": "assets/optimized/home/slider/dog-paw-activity-960.webp",
+    "srcset": "assets/optimized/home/slider/dog-paw-activity-480.webp 480w, assets/optimized/home/slider/dog-paw-activity-960.webp 960w",
+    "width": 960,
+    "height": 721
+  },
+  "assets/images/home/slider/dogs-rope-activity.webp": {
+    "src": "assets/optimized/home/slider/dogs-rope-activity-960.webp",
+    "srcset": "assets/optimized/home/slider/dogs-rope-activity-480.webp 480w, assets/optimized/home/slider/dogs-rope-activity-960.webp 960w",
+    "width": 960,
+    "height": 1280
   },
   "assets/images/home/slider/pic1.webp": {
     "src": "assets/optimized/home/slider/pic1-960.webp",
