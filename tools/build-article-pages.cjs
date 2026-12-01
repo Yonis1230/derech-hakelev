@@ -86,6 +86,7 @@ for (const article of articles) {
   const image = media[article.image.source];
   const dedicatedImage = new RegExp('^assets/images/articles/' + article.slug + '\\.(?:jpe?g|webp|png)$').test(article.image.source);
   if ((!gallery.includes(article.image.source) && !dedicatedImage) || !article.image.alt?.trim() || !image?.srcset || !(image.width > 0) || !(image.height > 0)) throw new Error('Article image must be a gallery or dedicated article photograph with alternative text.');
+  if (article.image.caption !== undefined && (typeof article.image.caption !== 'string' || !article.image.caption.trim())) throw new Error('Invalid image caption.');
   for (const asset of [article.image.source, image.src, ...image.srcset.split(',').map(candidate => candidate.trim().split(/\s+/)[0])]) {
    const file = path.resolve(docs, asset);
    if (!file.startsWith(docs + path.sep) || !fs.existsSync(file) || !fs.statSync(file).isFile()) throw new Error('Missing or unsafe article image: ' + asset);
@@ -101,7 +102,7 @@ for (const article of articles) {
    urls.add(url.href);
   }
  }
- if (article.next && (!article.next.heading || !article.next.description || !article.next.label || !/^(?:index\.html#[a-z]+|pages\/[a-z]+\/)$/.test(article.next.path))) throw new Error('Invalid article continuation.');
+ if (article.next && (!article.next.heading || !article.next.description || !article.next.label || !(/^(?:index\.html#[a-z]+|pages\/[a-z]+\/)$/.test(article.next.path) || /^pages\/games\/products\/[a-z]+\/$/.test(article.next.path) && inlineLinks.has('/' + article.next.path)))) throw new Error('Invalid article continuation.');
  for (const section of article.sections) {
   const blocks = sectionBlocks(section);
   if (!section.heading || !Array.isArray(blocks) || !blocks.length || (section.blocks && section.paragraphs)) throw new Error('Incomplete article section.');
@@ -280,7 +281,7 @@ for (const article of selected) {
    '<nav class="article-breadcrumbs" aria-label="מיקום באתר"><a href="' + (route.startsWith('pages/') ? '../' : base + 'pages/articles/') + '">כל המאמרים</a><span aria-hidden="true">/</span><span aria-current="page">' + escape(article.title) + '</span></nav>' +
    '<article><header class="article-heading"><span class="eyebrow">' + escape(article.category) + '</span><h1' + anchor(searchDocument.title) + '>' + escape(article.title) + '</h1>' +
    '<div class="article-meta">' + date + '<span>כ-' + Math.max(1, Math.ceil(words / 170)) + ' דקות קריאה</span></div>' + readAloudControls() + shareControls(article, route, 'top', base) + '</header>' +
-   (article.image ? '<figure class="article-hero">' + photograph(article, base) + '</figure>' : '') +
+   (article.image ? '<figure class="article-hero">' + photograph(article, base) + (article.image.caption ? '<figcaption>' + escape(article.image.caption) + '</figcaption>' : '') + '</figure>' : '') +
    '<div class="article-body"><p' + anchor(searchDocument.intro, 'article-intro') + '>' + inline(article.intro) + '</p>' + opening + body + '</div>' + references + community.invitation('article') + shareControls(article, route, 'bottom', base) + articleComments(article, route) + '</article><aside class="article-next" aria-label="להמשך"><h2>' + escape(next.heading) + '</h2><p>' + escape(next.description) + '</p><a class="button" href="' + base + next.path + '">' + escape(next.label) + ' <span aria-hidden="true">←</span></a></aside></main>'
  }));
 }
