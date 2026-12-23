@@ -23,7 +23,7 @@ window.DERECH_TESTIMONIALS = [
   },
   {
     "id": "article-nonspeaking-20261112-2",
-    "quote": "בסיוע של הצ'ט - בהתבסס על המאמר שלך - בניתי סדרת מפגשים לילדים על הרצף. תודה !",
+    "quote": "בהתבסס על המאמר שלך - בניתי סדרת מפגשים לילדים על הרצף. תודה !",
     "context": "על המאמר: טיפול בעזרת כלבים לילדים על הרצף האוטיסטי שאינם מדברים",
     "label": "הודעת WhatsApp",
     "image": "assets/images/testimonials/article-nonspeaking-20261112-2.webp",
