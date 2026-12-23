@@ -1229,5 +1229,35 @@ window.DERECH_MEDIA = {
     "srcset": "assets/optimized/testimonials/therapy-06-480.webp 480w, assets/optimized/testimonials/therapy-06-960.webp 960w",
     "width": 960,
     "height": 1280
+  },
+  "assets/images/testimonials/article-nonspeaking-20261112-1.webp": {
+    "src": "assets/images/testimonials/article-nonspeaking-20261112-1.webp",
+    "srcset": "assets/optimized/testimonials/article-nonspeaking-20261112-1-480.webp 480w, assets/images/testimonials/article-nonspeaking-20261112-1.webp 1079w",
+    "width": 1079,
+    "height": 487
+  },
+  "assets/images/testimonials/article-nonspeaking-20261112-2.webp": {
+    "src": "assets/images/testimonials/article-nonspeaking-20261112-2.webp",
+    "srcset": "assets/optimized/testimonials/article-nonspeaking-20261112-2-480.webp 480w, assets/images/testimonials/article-nonspeaking-20261112-2.webp 1080w",
+    "width": 1080,
+    "height": 629
+  },
+  "assets/images/games/1/solutions-activity-20261026.webp": {
+    "src": "assets/optimized/games/1/solutions-activity-20261026-960.webp",
+    "srcset": "assets/optimized/games/1/solutions-activity-20261026-480.webp 480w, assets/optimized/games/1/solutions-activity-20261026-960.webp 960w",
+    "width": 960,
+    "height": 720
+  },
+  "assets/images/games/1/resilience-activity-20260823.webp": {
+    "src": "assets/optimized/games/1/resilience-activity-20260823-960.webp",
+    "srcset": "assets/optimized/games/1/resilience-activity-20260823-480.webp 480w, assets/optimized/games/1/resilience-activity-20260823-960.webp 960w",
+    "width": 960,
+    "height": 1280
+  },
+  "assets/images/home/slider/thank-you-plant-20261130.webp": {
+    "src": "assets/optimized/home/slider/thank-you-plant-20261130-960.webp",
+    "srcset": "assets/optimized/home/slider/thank-you-plant-20261130-480.webp 480w, assets/optimized/home/slider/thank-you-plant-20261130-960.webp 960w",
+    "width": 960,
+    "height": 1280
   }
 };

@@ -12,6 +12,26 @@ window.DERECH_TESTIMONIALS = [
     "label": "מילים שקיבלנו"
   },
   {
+    "id": "article-nonspeaking-20261112-1",
+    "quote": "קראתי את המאמר המקסים שלך על ילדים על הרצף שלא מדברים",
+    "context": "על המאמר: טיפול בעזרת כלבים לילדים על הרצף האוטיסטי שאינם מדברים",
+    "label": "הודעת WhatsApp",
+    "image": "assets/images/testimonials/article-nonspeaking-20261112-1.webp",
+    "thumbnail": "assets/optimized/testimonials/article-nonspeaking-20261112-1-480.webp",
+    "width": 1079,
+    "height": 487
+  },
+  {
+    "id": "article-nonspeaking-20261112-2",
+    "quote": "בסיוע של הצ'ט - בהתבסס על המאמר שלך - בניתי סדרת מפגשים לילדים על הרצף. תודה !",
+    "context": "על המאמר: טיפול בעזרת כלבים לילדים על הרצף האוטיסטי שאינם מדברים",
+    "label": "הודעת WhatsApp",
+    "image": "assets/images/testimonials/article-nonspeaking-20261112-2.webp",
+    "thumbnail": "assets/optimized/testimonials/article-nonspeaking-20261112-2-480.webp",
+    "width": 1080,
+    "height": 629
+  },
+  {
     id: 'article-nursing-tamar',
     image: "assets/images/testimonials/article-nursing-tamar.jpg",
     thumbnail: "assets/optimized/testimonials/article-nursing-tamar-480.webp",

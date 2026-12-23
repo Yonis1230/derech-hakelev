@@ -4,6 +4,32 @@
 // productIds links verified product-specific reviews to product pages; omit for general feedback.
 window.DERECH_GAME_TESTIMONIALS = [
   {
+    "id": "resilience-review-20261110",
+    "quote": "המלצתי בעבר וממליצה שוב ערכה מדהימה אצלי עובדת מדהים בכל הגילים גם עם נוער",
+    "context": "הדרך אל החוסן",
+    "productIds": [
+      "resilience"
+    ],
+    "label": "הודעת WhatsApp",
+    "image": "assets/images/game-testimonials/resilience-review-20261110.webp",
+    "thumbnail": "assets/optimized/game-testimonials/resilience-review-20261110-480.webp",
+    "width": 1080,
+    "height": 1187
+  },
+  {
+    "id": "drive-review-20261112",
+    "quote": "אני חושבת שזה אחד המשחקים הגאוניים שהכרתי ואני מכירה טריליון משחקי קלפים וקופסא.",
+    "context": "דרייב",
+    "productIds": [
+      "drive"
+    ],
+    "label": "הודעת WhatsApp",
+    "image": "assets/images/game-testimonials/drive-review-20261112.webp",
+    "thumbnail": "assets/optimized/game-testimonials/drive-review-20261112-480.webp",
+    "width": 1080,
+    "height": 1432
+  },
+  {
     "id": "game-review-03",
     "quote": "יכולה להעיד שהם נהנים מהם בטירוף, נפתחים ומצליחים לייצר שיח שלא קל להגיע אליו",
     "context": "על המשחקים",
