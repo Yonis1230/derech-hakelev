@@ -4,7 +4,7 @@
 window.DERECH_TESTIMONIALS = [
   {
     "id": "therapy-20270101",
-    "quote": "אני שמחה לראות את ההתקדמות שלה בלילות. היא כבר לא בוכה מתוך שינה, וזה מבחינתי שינוי משמעותי ומרגש מאוד ❤️",
+    "quote": "וזה מבחינתי שינוי משמעותי ומרגש מאוד ❤️תודה על הסבלנות, ההשקעה והדרך שאתה עושה איתה",
     "image": "assets/images/testimonials/therapy-20270101.jpg",
     "thumbnail": "assets/images/testimonials/therapy-20270101.jpg",
     "width": 1080,
