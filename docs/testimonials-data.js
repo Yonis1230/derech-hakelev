@@ -3,6 +3,15 @@
 // Labels are neutral: no names or reviewer roles have been inferred.
 window.DERECH_TESTIMONIALS = [
   {
+    "id": "therapy-20270101",
+    "quote": "אני שמחה לראות את ההתקדמות שלה בלילות. היא כבר לא בוכה מתוך שינה, וזה מבחינתי שינוי משמעותי ומרגש מאוד ❤️",
+    "image": "assets/images/testimonials/therapy-20270101.jpg",
+    "thumbnail": "assets/images/testimonials/therapy-20270101.jpg",
+    "width": 1080,
+    "height": 655,
+    "label": "מילים שקיבלנו"
+  },
+  {
     "id": "therapy-20261220",
     "quote": "יוני אין מילים להודות לך על התקופה המופלאה..אתה והכלבים עשיתם לה הרבה נחת ושקט נפשי",
     "image": "assets/images/testimonials/therapy-20261220.jpg",
