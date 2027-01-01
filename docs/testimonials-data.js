@@ -179,7 +179,7 @@ window.DERECH_TESTIMONIALS = [
   },
   {
     id: 'therapy-17',
-    quote: 'עדיין פוחד אבל שמים וארץ ממה שהיה בפעמים הקודמות.. הרבה יותר מאופק לא נכנס להיסטריה..',
+    quote: 'שמים וארץ ממה שהיה בפעמים הקודמות.. הרבה יותר מאופק לא נכנס להיסטריה..',
     image: 'assets/images/testimonials/therapy-17.webp',
     thumbnail: 'assets/optimized/testimonials/therapy-17-480.webp',
     width: 1080,
